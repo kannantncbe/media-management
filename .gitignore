@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+app/static/images/originals/*
+app/static/images/thumbnails/*
+
+!app/static/images/originals/.gitkeep
+!app/static/images/thumbnails/.gitkeep
