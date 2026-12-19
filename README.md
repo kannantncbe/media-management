@@ -1,6 +1,6 @@
 # Media Management API
 
-A production-oriented asynchronous **Media Management API** built with **FastAPI**, **PostgreSQL**, **SQLAlchemy 2.x (async)**, **Alembic**, **Mailpit** (for local email testing), and **Google Gemini** (`google-genai`) for AI-powered image understanding.
+A production-oriented asynchronous **Media Management API** built with **FastAPI**, **PostgreSQL**, **SQLAlchemy 2.x (async)**, **Alembic**, **Mailpit** (for local email testing), **Google Gemini** (`google-genai`), and **Pydantic Logfire** for observability.
 
 ---
 
@@ -25,8 +25,17 @@ A production-oriented asynchronous **Media Management API** built with **FastAPI
   - Activation/deactivation and bulk operations (`status`, `categories`, `delete`)
 - **AI-Powered Image Features (Google Gemini)**
   - Swappable `ImageAIProvider` abstraction backed by the official `google-genai` SDK
-  - Automatic image resizing/compression (`<= 384px` WebP) to minimize input tokens
+  - Automatic image resizing/compression (`<= 384px` WebP) and concise prompts to minimize token usage
   - Image description + summary, tag generation, and category classification stored in PostgreSQL with caching (`force=true` to re-run)
+- **Observability & Monitoring (Pydantic Logfire)**
+  - FastAPI request tracing and system metrics instrumentation (`logfire.instrument_fastapi`, `logfire.instrument_system_metrics`)
+
+### Gemini Token Optimization
+
+| Metric | Before Optimization | After Optimization | Reduction |
+| :--- | :---: | :---: | :---: |
+| **Input Tokens** | 1,116 | 280 | ~74.9% |
+| **Output Tokens** | 137 | 110 | ~19.7% |
 
 ---
 
@@ -38,6 +47,7 @@ A production-oriented asynchronous **Media Management API** built with **FastAPI
 - **Image Processing:** Pillow, `aiofiles`
 - **Email:** `aiosmtplib`, Mailpit (Docker)
 - **AI:** `google-genai`
+- **Observability:** `logfire` (Pydantic Logfire)
 
 ---
 

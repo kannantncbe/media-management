@@ -106,6 +106,7 @@ class GeminiImageProvider:
             response_mime_type="application/json",
             response_schema=schema,
             temperature=0.2,
+            media_resolution=types.MediaResolution.MEDIA_RESOLUTION_LOW
         )
         contents = [
             types.Part.from_bytes(data=image_bytes, mime_type=mime_type),

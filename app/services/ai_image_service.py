@@ -49,7 +49,7 @@ async def _execute_ai_operation(
             detail="AI processing is already in progress for this image",
         )
 
-    abs_path = _resolve_existing_image_path(image.file_path)
+    abs_path = _resolve_existing_image_path(image.thumbnail_path)
 
     image.ai_status = "processing"
     image.ai_error = None

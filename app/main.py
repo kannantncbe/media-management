@@ -1,4 +1,5 @@
 
+import logfire
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Depends
@@ -25,6 +26,28 @@ app = FastAPI(
     debug=settings.DEBUG,
     lifespan=lifespan
 )
+
+logfire.configure()
+logfire.instrument_system_metrics()
+logfire.instrument_fastapi(app)
+
+# Compatibility shim: FastAPI's lifespan passes request=None to solve_dependencies,
+# which triggers AttributeError in logfire 6.2.0 when reading request.scope.
+import fastapi.dependencies.utils
+import fastapi.routing
+
+_logfire_solve_dependencies = fastapi.routing.solve_dependencies
+
+
+async def _safe_solve_dependencies(*, request=None, **kwargs):
+    if request is None:
+        return await fastapi.dependencies.utils.solve_dependencies(
+            request=request, **kwargs
+        )
+    return await _logfire_solve_dependencies(request=request, **kwargs)
+
+
+fastapi.routing.solve_dependencies = _safe_solve_dependencies
 
 app.mount(
     "/static",
@@ -55,3 +78,8 @@ async def database_health(
         "database": "connected",
         "result": result.scalar_one()
     }
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(app)
